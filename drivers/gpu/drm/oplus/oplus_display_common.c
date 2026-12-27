@@ -9,7 +9,7 @@
 **  <author>        <data>        <version >        <desc>
 **  JianBin.Zhang   2020/07/01        1.0           Build this moudle
 ***************************************************************/
-#include <oplus_display_common.h>
+#include "oplus_display_common.h"
 #include "display_panel/oplus_display_panel.h"
 #ifdef CONFIG_OPLUS_OFP_V2
 /* add for ofp */

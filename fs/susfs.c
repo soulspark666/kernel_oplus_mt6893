@@ -1482,6 +1482,18 @@ void susfs_start_sdcard_monitor_fn(void) {
 	}
 }
 
+#ifdef CONFIG_KSU_SUSFS_PRIORITY_UID_FILTER
+void susfs_parse_priority_app_strings(void) {
+    /* Stub: parse priority UID filter app strings from userspace */
+}
+#endif
+
+#ifdef CONFIG_KSU_SUSFS_SUS_PATH
+void susfs_parse_sus_path_app_strings(void) {
+    /* Stub: parse SUS path app strings from userspace */
+}
+#endif
+
 /* susfs_init */
 void susfs_init(void) {
 	SUSFS_LOGI("susfs is initialized! version: " SUSFS_VERSION " \n");

@@ -9,7 +9,7 @@
 #include <linux/sysfs.h>
 #include <linux/mutex.h>
 
-#include <helio-dvfsrc-qos.h>
+#include "helio-dvfsrc-qos.h"
 #include <helio-dvfsrc-opp.h>
 #include "helio-dvfsrc-ip-v2.h"
 

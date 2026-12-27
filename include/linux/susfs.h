@@ -12,7 +12,7 @@
 
 struct filename;
 
-#define SUSFS_VERSION "v2.2.0"
+#define SUSFS_VERSION "v2.3.00"
 #if LINUX_VERSION_CODE < KERNEL_VERSION(5,0,0)
 #define SUSFS_VARIANT "NON-GKI"
 #else
@@ -240,6 +240,14 @@ void susfs_show_variant(void __user **user_info);
 void susfs_show_version(void __user **user_info);
 
 void susfs_start_sdcard_monitor_fn(void);
+
+#ifdef CONFIG_KSU_SUSFS_PRIORITY_UID_FILTER
+void susfs_parse_priority_app_strings(void);
+#endif
+
+#ifdef CONFIG_KSU_SUSFS_SUS_PATH
+void susfs_parse_sus_path_app_strings(void);
+#endif
 
 /* susfs_init */
 void susfs_init(void);
