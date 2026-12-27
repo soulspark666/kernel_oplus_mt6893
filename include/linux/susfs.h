@@ -202,6 +202,23 @@ struct st_susfs_version {
 	int                                     err;
 };
 
+/* sus_type */
+#ifdef CONFIG_KSU_SUSFS
+struct st_susfs_type {
+	char                                    secctx[SUSFS_MAX_LEN_PATHNAME];
+	u32                                     type_value;
+	struct hlist_node                       node;
+};
+
+struct st_susfs_avd {
+	u32                                     s_type;
+	u32                                     t_type;
+	u32                                     c_type;
+	u32                                     avd_allowed;
+	struct hlist_node                       node;
+};
+#endif
+
 /***********************/
 /* FORWARD DECLARATION */
 /***********************/
@@ -255,6 +272,12 @@ struct filename *susfs_open_redirect_spoof_do_sys_openat(struct inode *inode);
 /* sus_map */
 #ifdef CONFIG_KSU_SUSFS_SUS_MAP
 void susfs_add_sus_map(void __user **user_info);
+#endif
+
+/* sus_type */
+#ifdef CONFIG_KSU_SUSFS
+int susfs_add_sus_type(const char *secctx, u32 type_value);
+int susfs_add_sus_avd_allowed_by_type(u32 s_type, u32 t_type, u32 c_type, u32 orig_avd_allowed);
 #endif
 
 void susfs_set_avc_log_spoofing(void __user **user_info);

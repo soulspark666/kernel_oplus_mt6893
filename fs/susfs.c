@@ -1579,3 +1579,72 @@ static void susfs_extra_works_fn(struct work_struct *work)
 DECLARE_WORK(susfs_extra_works, susfs_extra_works_fn);
 EXPORT_SYMBOL_GPL(susfs_extra_works);
 #endif
+
+/* sus_type */
+#ifdef CONFIG_KSU_SUSFS
+static DEFINE_HASHTABLE(SUS_TYPE_HLIST, 8);
+static DEFINE_MUTEX(susfs_mutex_lock_sus_type);
+
+static DEFINE_HASHTABLE(SUS_AVD_HLIST, 8);
+static DEFINE_MUTEX(susfs_mutex_lock_sus_avd);
+
+int susfs_add_sus_type(const char *secctx, u32 type_value)
+{
+	struct st_susfs_type *entry;
+
+	if (!secctx)
+		return -EINVAL;
+
+	/* Check if type already exists */
+	hash_for_each_possible(SUS_TYPE_HLIST, entry, node, type_value) {
+		if (entry->type_value == type_value &&
+			!strcmp(entry->secctx, secctx))
+			return 0;
+	}
+
+	entry = kzalloc(sizeof(*entry), GFP_KERNEL);
+	if (!entry)
+		return -ENOMEM;
+
+	strscpy(entry->secctx, secctx, SUSFS_MAX_LEN_PATHNAME);
+	entry->type_value = type_value;
+
+	mutex_lock(&susfs_mutex_lock_sus_type);
+	hash_add(SUS_TYPE_HLIST, &entry->node, type_value);
+	mutex_unlock(&susfs_mutex_lock_sus_type);
+
+	return 0;
+}
+EXPORT_SYMBOL_GPL(susfs_add_sus_type);
+
+int susfs_add_sus_avd_allowed_by_type(u32 s_type, u32 t_type, u32 c_type, u32 orig_avd_allowed)
+{
+	struct st_susfs_avd *entry;
+
+	/* Check if AV rule already exists */
+	hash_for_each_possible(SUS_AVD_HLIST, entry, node, s_type) {
+		if (entry->s_type == s_type &&
+			entry->t_type == t_type &&
+			entry->c_type == c_type) {
+			entry->avd_allowed = orig_avd_allowed;
+			return 0;
+		}
+	}
+
+	entry = kzalloc(sizeof(*entry), GFP_KERNEL);
+	if (!entry)
+		return -ENOMEM;
+
+	entry->s_type = s_type;
+	entry->t_type = t_type;
+	entry->c_type = c_type;
+	entry->avd_allowed = orig_avd_allowed;
+
+	mutex_lock(&susfs_mutex_lock_sus_avd);
+	hash_add(SUS_AVD_HLIST, &entry->node, s_type);
+	mutex_unlock(&susfs_mutex_lock_sus_avd);
+
+	return 0;
+}
+EXPORT_SYMBOL_GPL(susfs_add_sus_avd_allowed_by_type);
+#endif
