@@ -264,6 +264,56 @@ out_copy_to_user:
 }
 #endif // #ifdef CONFIG_KSU_SUSFS_SUS_MOUNT
 
+#ifdef CONFIG_KSU_SUSFS_SUS_PATH
+void susfs_set_sus_path_uid_filter(void __user **user_info) {
+	struct st_susfs_sus_path_uid_filter *info;
+
+	info = kzalloc(sizeof(*info), GFP_KERNEL);
+	if (!info)
+		return;
+
+	if (copy_from_user(info, (struct st_susfs_sus_path_uid_filter __user *)*user_info, sizeof(*info))) {
+		info->err = -EFAULT;
+		goto out_copy_to_user;
+	}
+
+	/* TODO: parse app_strings and set uid bitmap filter */
+	SUSFS_LOGI("CMD_SUSFS_SET_SUS_PATH_UID_FILTER -> ret: %d\n", info->err);
+	info->err = 0;
+out_copy_to_user:
+	if (copy_to_user(&((struct st_susfs_sus_path_uid_filter __user *)*user_info)->err, &info->err, sizeof(info->err))) {
+		info->err = -EFAULT;
+	}
+	SUSFS_LOGI("CMD_SUSFS_SET_SUS_PATH_UID_FILTER done -> ret: %d\n", info->err);
+	kfree(info);
+}
+#endif // #ifdef CONFIG_KSU_SUSFS_SUS_PATH
+
+#ifdef CONFIG_KSU_SUSFS_PRIORITY_UID_FILTER
+void susfs_set_priority_uid_filter(void __user **user_info) {
+	struct st_susfs_priority_uid_filter *info;
+
+	info = kzalloc(sizeof(*info), GFP_KERNEL);
+	if (!info)
+		return;
+
+	if (copy_from_user(info, (struct st_susfs_priority_uid_filter __user *)*user_info, sizeof(*info))) {
+		info->err = -EFAULT;
+		goto out_copy_to_user;
+	}
+
+	/* TODO: parse app_strings and set priority uid bitmap filter */
+	SUSFS_LOGI("CMD_SUSFS_SET_PRIORITY_UID_FILTER -> ret: %d\n", info->err);
+	info->err = 0;
+out_copy_to_user:
+	if (copy_to_user(&((struct st_susfs_priority_uid_filter __user *)*user_info)->err, &info->err, sizeof(info->err))) {
+		info->err = -EFAULT;
+	}
+	SUSFS_LOGI("CMD_SUSFS_SET_PRIORITY_UID_FILTER done -> ret: %d\n", info->err);
+	kfree(info);
+}
+#endif // #ifdef CONFIG_KSU_SUSFS_PRIORITY_UID_FILTER
+
 /* sus_kstat */
 #ifdef CONFIG_KSU_SUSFS_SUS_KSTAT
 static DEFINE_MUTEX(susfs_mutex_lock_sus_kstat);
