@@ -29,10 +29,14 @@ jobs:
           submodules: recursive
           path: kernel_workspace
       
-      - name: Patch KSU version base
+      - name: Patch KSU version base (kernel + manager + ksud)
         run: |
           sed -i 's/30000 + $(KSU_LOCAL_VERSION) + 700/35000 + $(KSU_LOCAL_VERSION) + 700/' \
-          kernel_workspace/KernelSU/kernel/Kbuild
+            kernel_workspace/KernelSU/kernel/Kbuild
+          sed -i 's/30000 + getGitCommitCount() + 700/35000 + getGitCommitCount() + 700/' \
+            kernel_workspace/KernelSU/manager/build.gradle.kts
+          sed -i 's/30000 + 700 + version_code/35000 + 700 + version_code/' \
+            kernel_workspace/KernelSU/userspace/ksud/build.rs
     
       - name: Install dependencies
         run: |
