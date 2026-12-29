@@ -149,6 +149,7 @@ int main(int argc, char **argv)
 		ERR(!parms.cert, "Get X.509 from PKCS#11");
 		write_cert(parms.cert);
 #endif
+#endif
 	} else {
 		BIO *b;
 		X509 *x509;
